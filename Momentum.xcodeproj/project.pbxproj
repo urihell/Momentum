@@ -7,13 +7,17 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0F675BBE9CC38046DD53A7B4 /* TaskStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A80289B91D76FCC14BB6C0 /* TaskStore.swift */; };
 		33413C4D5805AD7CCA37470F /* SchemaVersion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C95ACF12373C653C96F480F /* SchemaVersion.swift */; };
 		93CF080CC4587919A6C24D4D /* MomentumApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB577315C556F0E9D1FE31D7 /* MomentumApp.swift */; };
+		97AF442F8787734638E51071 /* InputParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04458303F6EA80869EDB378D /* InputParserTests.swift */; };
+		C149B93F169BB2BAB5546ECD /* InputParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3233278D7FAE91F535B7A6F9 /* InputParser.swift */; };
 		CF0C161877327C463B171541 /* MomentumTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 403DF84B423F3C801F6D5A5A /* MomentumTests.swift */; };
 		D53045A9AA160BB16C99D3F3 /* TaskStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF31D1A4E4821288C2916EFA /* TaskStatus.swift */; };
 		E277FB970F3157E9C6039A47 /* TaskPriority.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA75E7EE0B2C6230BFAD3D9C /* TaskPriority.swift */; };
 		EA4CFDAC0E431247C9132D4A /* MomentumTask.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C7AAD09453F41E2FB37A432 /* MomentumTask.swift */; };
 		FACDE17C2F8675AB6F0C7E0E /* TimerState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FD13F06EE48992B31C210B6 /* TimerState.swift */; };
+		FB7C0D28565C5FC40E28B98F /* TaskStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF700ECCA43B6E63D8CA6FD6 /* TaskStoreTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -27,7 +31,10 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		04458303F6EA80869EDB378D /* InputParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputParserTests.swift; sourceTree = "<group>"; };
+		06A80289B91D76FCC14BB6C0 /* TaskStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskStore.swift; sourceTree = "<group>"; };
 		1662D511CADD7FAE56F3A95E /* MomentumTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MomentumTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		3233278D7FAE91F535B7A6F9 /* InputParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputParser.swift; sourceTree = "<group>"; };
 		3FD13F06EE48992B31C210B6 /* TimerState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerState.swift; sourceTree = "<group>"; };
 		403DF84B423F3C801F6D5A5A /* MomentumTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MomentumTests.swift; sourceTree = "<group>"; };
 		5C7AAD09453F41E2FB37A432 /* MomentumTask.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MomentumTask.swift; sourceTree = "<group>"; };
@@ -37,6 +44,7 @@
 		B60228F692B0231F197F01B2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		B69EEEA475A7AD0BF07A19EE /* Momentum.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Momentum.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		CF31D1A4E4821288C2916EFA /* TaskStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskStatus.swift; sourceTree = "<group>"; };
+		DF700ECCA43B6E63D8CA6FD6 /* TaskStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskStoreTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -55,6 +63,8 @@
 				B60228F692B0231F197F01B2 /* Info.plist */,
 				AB577315C556F0E9D1FE31D7 /* MomentumApp.swift */,
 				9A07A9141660165BCE7907C5 /* Models */,
+				97A12896723E51A42ABCCB7A /* Services */,
+				C549B10971AC6FFA59C7777B /* Utilities */,
 			);
 			path = Momentum;
 			sourceTree = "<group>";
@@ -62,9 +72,19 @@
 		7B5BB8A68D49E46513D7B718 /* MomentumTests */ = {
 			isa = PBXGroup;
 			children = (
+				04458303F6EA80869EDB378D /* InputParserTests.swift */,
 				403DF84B423F3C801F6D5A5A /* MomentumTests.swift */,
+				DF700ECCA43B6E63D8CA6FD6 /* TaskStoreTests.swift */,
 			);
 			path = MomentumTests;
+			sourceTree = "<group>";
+		};
+		97A12896723E51A42ABCCB7A /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				06A80289B91D76FCC14BB6C0 /* TaskStore.swift */,
+			);
+			path = Services;
 			sourceTree = "<group>";
 		};
 		9A07A9141660165BCE7907C5 /* Models */ = {
@@ -86,6 +106,14 @@
 				7B5BB8A68D49E46513D7B718 /* MomentumTests */,
 				0306DA9880E9CA4982DEF226 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		C549B10971AC6FFA59C7777B /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				3233278D7FAE91F535B7A6F9 /* InputParser.swift */,
+			);
+			path = Utilities;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -162,11 +190,13 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C149B93F169BB2BAB5546ECD /* InputParser.swift in Sources */,
 				93CF080CC4587919A6C24D4D /* MomentumApp.swift in Sources */,
 				EA4CFDAC0E431247C9132D4A /* MomentumTask.swift in Sources */,
 				33413C4D5805AD7CCA37470F /* SchemaVersion.swift in Sources */,
 				E277FB970F3157E9C6039A47 /* TaskPriority.swift in Sources */,
 				D53045A9AA160BB16C99D3F3 /* TaskStatus.swift in Sources */,
+				0F675BBE9CC38046DD53A7B4 /* TaskStore.swift in Sources */,
 				FACDE17C2F8675AB6F0C7E0E /* TimerState.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -175,7 +205,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				97AF442F8787734638E51071 /* InputParserTests.swift in Sources */,
 				CF0C161877327C463B171541 /* MomentumTests.swift in Sources */,
+				FB7C0D28565C5FC40E28B98F /* TaskStoreTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
