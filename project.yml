@@ -1,0 +1,41 @@
+name: Momentum
+options:
+  bundleIdPrefix: com.udabby
+  deploymentTarget:
+    macOS: "14.0"
+  xcodeVersion: "16.0"
+
+targets:
+  Momentum:
+    type: application
+    platform: macOS
+    sources:
+      - Momentum
+    info:
+      path: Momentum/Info.plist
+      properties:
+        LSUIElement: true
+    settings:
+      base:
+        SWIFT_VERSION: "5.9"
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
+        PRODUCT_BUNDLE_IDENTIFIER: com.udabby.Momentum
+        GENERATE_INFOPLIST_FILE: true
+        INFOPLIST_FILE: Momentum/Info.plist
+        INFOPLIST_KEY_LSUIElement: true
+
+  MomentumTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - MomentumTests
+    dependencies:
+      - target: Momentum
+    settings:
+      base:
+        SWIFT_VERSION: "5.9"
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
+        PRODUCT_BUNDLE_IDENTIFIER: com.udabby.MomentumTests
+        GENERATE_INFOPLIST_FILE: true
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Momentum.app/Contents/MacOS/Momentum"
+        BUNDLE_LOADER: "$(TEST_HOST)"
