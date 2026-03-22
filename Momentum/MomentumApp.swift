@@ -8,6 +8,7 @@ struct MomentumApp: App {
     private let quickCapture = QuickCaptureWindowController()
     private let container: ModelContainer
     @State private var nudgeManager = NudgeManager()
+    @State private var focusEngine = FocusEngine()
 
     init() {
         // Store schema version on first launch for future migration detection
@@ -39,9 +40,31 @@ struct MomentumApp: App {
         }
     }
 
+    private var menuBarTitle: String {
+        if focusEngine.isRunning && !focusEngine.isOnBreak {
+            return focusEngine.formattedTimeRemaining
+        }
+        return ""
+    }
+
+    private var menuBarIcon: String {
+        if focusEngine.isRunning && focusEngine.isOnBreak {
+            return "pause.circle.fill"
+        }
+        return "checkmark.circle.fill"
+    }
+
     var body: some Scene {
-        MenuBarExtra("Momentum", systemImage: "checkmark.circle.fill") {
-            PopoverView(nudgeManager: nudgeManager)
+        MenuBarExtra {
+            PopoverView(nudgeManager: nudgeManager, focusEngine: focusEngine)
+        } label: {
+            HStack(spacing: 4) {
+                Image(systemName: menuBarIcon)
+                if !menuBarTitle.isEmpty {
+                    Text(menuBarTitle)
+                        .monospacedDigit()
+                }
+            }
         }
         .menuBarExtraStyle(.window)
         .modelContainer(container)

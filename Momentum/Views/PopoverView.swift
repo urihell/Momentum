@@ -9,13 +9,13 @@ struct PopoverView: View {
     private var activeTasks: [MomentumTask]
 
     @State private var taskStore: TaskStore?
-    @State private var focusEngine = FocusEngine()
     @State private var isAddingTask = false
     @State private var newTaskTitle = ""
     @State private var showSettings = false
     @State private var showRecoveryAlert = false
     @State private var recoveredState: TimerState?
     var nudgeManager: NudgeManager
+    @Bindable var focusEngine: FocusEngine
 
     private var currentTask: MomentumTask? {
         taskStore?.currentTask()
