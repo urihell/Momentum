@@ -13,8 +13,9 @@ struct MomentumApp: App {
 
     var body: some Scene {
         MenuBarExtra("Momentum", systemImage: "checkmark.circle.fill") {
-            Text("Momentum — Coming Soon")
+            PopoverView()
         }
         .menuBarExtraStyle(.window)
+        .modelContainer(for: [MomentumTask.self, TimerState.self])
     }
 }
