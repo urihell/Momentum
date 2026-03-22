@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		016BF7ED567BCE7118638686 /* WeeklyChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D080D607840F409B2480C588 /* WeeklyChartView.swift */; };
 		019905132E684F8F77500DB0 /* StatsHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E72797FA26AB52102234D951 /* StatsHeaderView.swift */; };
 		0F675BBE9CC38046DD53A7B4 /* TaskStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A80289B91D76FCC14BB6C0 /* TaskStore.swift */; };
 		1E602FA3833DDB30C3117FD6 /* StreakTrackerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E74684C0EE2AFE73631B9E8 /* StreakTrackerTests.swift */; };
@@ -72,6 +73,7 @@
 		C9247DE4C58722EB10616063 /* NudgeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NudgeManager.swift; sourceTree = "<group>"; };
 		CCA969BCE5DDA93DAEC9874F /* PopoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PopoverView.swift; sourceTree = "<group>"; };
 		CF31D1A4E4821288C2916EFA /* TaskStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskStatus.swift; sourceTree = "<group>"; };
+		D080D607840F409B2480C588 /* WeeklyChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeeklyChartView.swift; sourceTree = "<group>"; };
 		DF700ECCA43B6E63D8CA6FD6 /* TaskStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskStoreTests.swift; sourceTree = "<group>"; };
 		E72797FA26AB52102234D951 /* StatsHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsHeaderView.swift; sourceTree = "<group>"; };
 		EDC21B1E6AA09A80D41EB2E4 /* QuickCaptureWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickCaptureWindow.swift; sourceTree = "<group>"; };
@@ -111,6 +113,7 @@
 				7687F5C1CB5586920B865ADA /* TaskListView.swift */,
 				18D679F6054347A2D2B73A3D /* TaskRowView.swift */,
 				404195104428B357F5AA43AF /* UpNextView.swift */,
+				D080D607840F409B2480C588 /* WeeklyChartView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -263,6 +266,7 @@
 				0F675BBE9CC38046DD53A7B4 /* TaskStore.swift in Sources */,
 				FACDE17C2F8675AB6F0C7E0E /* TimerState.swift in Sources */,
 				8F6E76F52D4139F8514DEAC9 /* UpNextView.swift in Sources */,
+				016BF7ED567BCE7118638686 /* WeeklyChartView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

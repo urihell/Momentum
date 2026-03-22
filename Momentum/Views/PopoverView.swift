@@ -30,11 +30,28 @@ struct PopoverView: View {
         taskStore?.completedToday().count ?? 0
     }
 
+    private var currentStreak: Int {
+        guard let store = taskStore else { return 0 }
+        let cal = Calendar.current
+        let today = cal.startOfDay(for: Date())
+        var completionsByDay: [Date: Int] = [:]
+        for offset in 0..<30 {
+            guard let day = cal.date(byAdding: .day, value: -offset, to: today) else { continue }
+            completionsByDay[day] = store.completedOn(date: day)
+        }
+        return StreakTracker.calculateStreak(completionsByDay: completionsByDay)
+    }
+
+    private var weeklyData: [(date: Date, count: Int)] {
+        guard let store = taskStore else { return [] }
+        return StreakTracker.weeklyCompletions(using: store.completedOn)
+    }
+
     var body: some View {
         VStack(spacing: 0) {
             HStack {
                 StatsHeaderView(
-                    streak: 0,
+                    streak: currentStreak,
                     completedToday: completedTodayCount,
                     totalToday: activeTasks.count + completedTodayCount
                 )
@@ -99,6 +116,11 @@ struct PopoverView: View {
                     )
                     .frame(minHeight: CGFloat(allTodos.count) * 36)
                 }
+            }
+
+            if !weeklyData.isEmpty {
+                Divider()
+                WeeklyChartView(data: weeklyData)
             }
         }
         .frame(width: 320)
