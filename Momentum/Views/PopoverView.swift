@@ -8,20 +8,129 @@ struct PopoverView: View {
                   SortDescriptor(\MomentumTask.createdAt)])
     private var activeTasks: [MomentumTask]
 
+    @State private var taskStore: TaskStore?
+    @State private var focusEngine = FocusEngine()
+    @State private var isAddingTask = false
+    @State private var newTaskTitle = ""
+
+    private var currentTask: MomentumTask? {
+        taskStore?.currentTask()
+    }
+
+    private var nextSuggested: [MomentumTask] {
+        taskStore?.nextSuggested() ?? []
+    }
+
+    private var allTodos: [MomentumTask] {
+        taskStore?.allTodos() ?? []
+    }
+
+    private var completedTodayCount: Int {
+        taskStore?.completedToday().count ?? 0
+    }
+
     var body: some View {
         VStack(spacing: 0) {
-            StatsHeaderView(streak: 0, completedToday: 0, totalToday: activeTasks.count)
+            HStack {
+                StatsHeaderView(
+                    streak: 0,
+                    completedToday: completedTodayCount,
+                    totalToday: activeTasks.count + completedTodayCount
+                )
+                Spacer()
+                Button {
+                    isAddingTask.toggle()
+                } label: {
+                    Image(systemName: "plus")
+                        .font(.caption)
+                }
+                .buttonStyle(.plain)
+                .padding(.trailing)
+            }
+
+            if isAddingTask {
+                HStack(spacing: 8) {
+                    TextField("New task...", text: $newTaskTitle)
+                        .textFieldStyle(.roundedBorder)
+                        .onSubmit {
+                            addTask()
+                        }
+                    Button("Add") {
+                        addTask()
+                    }
+                    .disabled(newTaskTitle.trimmingCharacters(in: .whitespaces).isEmpty)
+                }
+                .padding(.horizontal)
+                .padding(.vertical, 6)
+            }
 
             Divider()
 
             if activeTasks.isEmpty {
                 EmptyStateView()
             } else {
-                Text("Tasks go here")
-                    .padding()
+                ScrollView {
+                    VStack(spacing: 8) {
+                        if let current = currentTask {
+                            CurrentTaskCard(
+                                task: current,
+                                focusEngine: focusEngine,
+                                onDone: { completeTask(current) }
+                            )
+                            .padding(.top, 8)
+                        }
+
+                        UpNextView(tasks: nextSuggested) { task in
+                            startTask(task)
+                        }
+
+                        if !allTodos.isEmpty {
+                            Divider()
+                                .padding(.horizontal)
+                        }
+                    }
+
+                    TaskListView(
+                        tasks: allTodos,
+                        onStart: { startTask($0) },
+                        onComplete: { completeTask($0) },
+                        onDelete: { deleteTask($0) }
+                    )
+                    .frame(minHeight: CGFloat(allTodos.count) * 36)
+                }
             }
         }
         .frame(width: 320)
         .frame(minHeight: 200)
+        .onAppear {
+            if taskStore == nil {
+                taskStore = TaskStore(modelContext: modelContext)
+            }
+        }
+    }
+
+    private func addTask() {
+        let trimmed = newTaskTitle.trimmingCharacters(in: .whitespaces)
+        guard !trimmed.isEmpty else { return }
+        _ = taskStore?.addTask(title: trimmed)
+        newTaskTitle = ""
+        isAddingTask = false
+    }
+
+    private func startTask(_ task: MomentumTask) {
+        taskStore?.startTask(task)
+        focusEngine.startSession(taskTitle: task.title)
+    }
+
+    private func completeTask(_ task: MomentumTask) {
+        taskStore?.completeTask(task)
+        focusEngine.stop()
+    }
+
+    private func deleteTask(_ task: MomentumTask) {
+        if task.status == .inProgress {
+            focusEngine.stop()
+        }
+        taskStore?.deleteTask(task)
     }
 }
