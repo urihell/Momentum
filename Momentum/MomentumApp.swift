@@ -7,6 +7,7 @@ struct MomentumApp: App {
     private let hotkeyManager = HotkeyManager()
     private let quickCapture = QuickCaptureWindowController()
     private let container: ModelContainer
+    @State private var nudgeManager = NudgeManager()
 
     init() {
         // Store schema version on first launch for future migration detection
@@ -17,6 +18,12 @@ struct MomentumApp: App {
 
         let container = try! ModelContainer(for: MomentumTask.self, TimerState.self)
         self.container = container
+
+        // Request notification permission
+        let manager = NudgeManager()
+        manager.requestPermission()
+        manager.scheduleEndOfDay(streak: 0, completed: 0, remaining: 0)
+        _nudgeManager = State(initialValue: manager)
 
         // Register global hotkey if Accessibility permission is granted
         if Self.checkAccessibilityPermission() {
@@ -34,7 +41,7 @@ struct MomentumApp: App {
 
     var body: some Scene {
         MenuBarExtra("Momentum", systemImage: "checkmark.circle.fill") {
-            PopoverView()
+            PopoverView(nudgeManager: nudgeManager)
         }
         .menuBarExtraStyle(.window)
         .modelContainer(container)

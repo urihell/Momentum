@@ -12,6 +12,7 @@ struct PopoverView: View {
     @State private var focusEngine = FocusEngine()
     @State private var isAddingTask = false
     @State private var newTaskTitle = ""
+    var nudgeManager: NudgeManager
 
     private var currentTask: MomentumTask? {
         taskStore?.currentTask()
@@ -120,16 +121,19 @@ struct PopoverView: View {
     private func startTask(_ task: MomentumTask) {
         taskStore?.startTask(task)
         focusEngine.startSession(taskTitle: task.title)
+        nudgeManager.cancelIdleNudge()
     }
 
     private func completeTask(_ task: MomentumTask) {
         taskStore?.completeTask(task)
         focusEngine.stop()
+        nudgeManager.scheduleIdleNudge()
     }
 
     private func deleteTask(_ task: MomentumTask) {
         if task.status == .inProgress {
             focusEngine.stop()
+            nudgeManager.scheduleIdleNudge()
         }
         taskStore?.deleteTask(task)
     }
