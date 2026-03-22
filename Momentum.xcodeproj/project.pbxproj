@@ -21,8 +21,10 @@
 		93CF080CC4587919A6C24D4D /* MomentumApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB577315C556F0E9D1FE31D7 /* MomentumApp.swift */; };
 		97AF442F8787734638E51071 /* InputParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04458303F6EA80869EDB378D /* InputParserTests.swift */; };
 		A7A9D888BCBC284888C0EF22 /* TaskRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18D679F6054347A2D2B73A3D /* TaskRowView.swift */; };
+		ABDA375CB8E976416E34F1AB /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0E6A0E385AC390AE340D75D /* SettingsView.swift */; };
 		C07BD408115380AA141715F7 /* NudgeManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F7C7EAA32ED19C29A6077D0 /* NudgeManagerTests.swift */; };
 		C149B93F169BB2BAB5546ECD /* InputParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3233278D7FAE91F535B7A6F9 /* InputParser.swift */; };
+		C763938524B72C426190E21C /* SoundPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E04BB3E53C7DCB68745F780B /* SoundPlayer.swift */; };
 		C82A87767559D300D989EE52 /* PopoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCA969BCE5DDA93DAEC9874F /* PopoverView.swift */; };
 		CF0C161877327C463B171541 /* MomentumTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 403DF84B423F3C801F6D5A5A /* MomentumTests.swift */; };
 		D53045A9AA160BB16C99D3F3 /* TaskStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF31D1A4E4821288C2916EFA /* TaskStatus.swift */; };
@@ -74,7 +76,9 @@
 		CCA969BCE5DDA93DAEC9874F /* PopoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PopoverView.swift; sourceTree = "<group>"; };
 		CF31D1A4E4821288C2916EFA /* TaskStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskStatus.swift; sourceTree = "<group>"; };
 		D080D607840F409B2480C588 /* WeeklyChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeeklyChartView.swift; sourceTree = "<group>"; };
+		D0E6A0E385AC390AE340D75D /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		DF700ECCA43B6E63D8CA6FD6 /* TaskStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskStoreTests.swift; sourceTree = "<group>"; };
+		E04BB3E53C7DCB68745F780B /* SoundPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundPlayer.swift; sourceTree = "<group>"; };
 		E72797FA26AB52102234D951 /* StatsHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsHeaderView.swift; sourceTree = "<group>"; };
 		EDC21B1E6AA09A80D41EB2E4 /* QuickCaptureWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickCaptureWindow.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -109,6 +113,7 @@
 				83EB85CDA288774816CE66FF /* EmptyStateView.swift */,
 				CCA969BCE5DDA93DAEC9874F /* PopoverView.swift */,
 				EDC21B1E6AA09A80D41EB2E4 /* QuickCaptureWindow.swift */,
+				D0E6A0E385AC390AE340D75D /* SettingsView.swift */,
 				E72797FA26AB52102234D951 /* StatsHeaderView.swift */,
 				7687F5C1CB5586920B865ADA /* TaskListView.swift */,
 				18D679F6054347A2D2B73A3D /* TaskRowView.swift */,
@@ -168,6 +173,7 @@
 			isa = PBXGroup;
 			children = (
 				3233278D7FAE91F535B7A6F9 /* InputParser.swift */,
+				E04BB3E53C7DCB68745F780B /* SoundPlayer.swift */,
 			);
 			path = Utilities;
 			sourceTree = "<group>";
@@ -257,6 +263,8 @@
 				C82A87767559D300D989EE52 /* PopoverView.swift in Sources */,
 				42819D287D9EE6B3B5C079C1 /* QuickCaptureWindow.swift in Sources */,
 				33413C4D5805AD7CCA37470F /* SchemaVersion.swift in Sources */,
+				ABDA375CB8E976416E34F1AB /* SettingsView.swift in Sources */,
+				C763938524B72C426190E21C /* SoundPlayer.swift in Sources */,
 				019905132E684F8F77500DB0 /* StatsHeaderView.swift in Sources */,
 				E94019E7EB205285C8F6CFB5 /* StreakTracker.swift in Sources */,
 				E3E0A717B7D815BDDEEEB1B8 /* TaskListView.swift in Sources */,

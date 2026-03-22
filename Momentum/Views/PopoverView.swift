@@ -12,6 +12,7 @@ struct PopoverView: View {
     @State private var focusEngine = FocusEngine()
     @State private var isAddingTask = false
     @State private var newTaskTitle = ""
+    @State private var showSettings = false
     var nudgeManager: NudgeManager
 
     private var currentTask: MomentumTask? {
@@ -60,6 +61,14 @@ struct PopoverView: View {
                     isAddingTask.toggle()
                 } label: {
                     Image(systemName: "plus")
+                        .font(.caption)
+                }
+                .buttonStyle(.plain)
+
+                Button {
+                    showSettings.toggle()
+                } label: {
+                    Image(systemName: "gear")
                         .font(.caption)
                 }
                 .buttonStyle(.plain)
@@ -125,6 +134,9 @@ struct PopoverView: View {
         }
         .frame(width: 320)
         .frame(minHeight: 200)
+        .sheet(isPresented: $showSettings) {
+            SettingsView(nudgeManager: nudgeManager)
+        }
         .onAppear {
             if taskStore == nil {
                 taskStore = TaskStore(modelContext: modelContext)
@@ -150,6 +162,7 @@ struct PopoverView: View {
         taskStore?.completeTask(task)
         focusEngine.stop()
         nudgeManager.scheduleIdleNudge()
+        SoundPlayer.playCompletion()
     }
 
     private func deleteTask(_ task: MomentumTask) {
