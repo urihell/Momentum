@@ -13,6 +13,8 @@ struct PopoverView: View {
     @State private var isAddingTask = false
     @State private var newTaskTitle = ""
     @State private var showSettings = false
+    @State private var showRecoveryAlert = false
+    @State private var recoveredState: TimerState?
     var nudgeManager: NudgeManager
 
     private var currentTask: MomentumTask? {
@@ -137,9 +139,38 @@ struct PopoverView: View {
         .sheet(isPresented: $showSettings) {
             SettingsView(nudgeManager: nudgeManager)
         }
+        .alert("Resume Session?", isPresented: $showRecoveryAlert) {
+            Button("Resume") {
+                if let state = recoveredState {
+                    focusEngine.restoreAndResume(from: state)
+                    focusEngine.clearSavedState(from: modelContext)
+                    recoveredState = nil
+                }
+            }
+            Button("Discard", role: .cancel) {
+                focusEngine.clearSavedState(from: modelContext)
+                recoveredState = nil
+            }
+        } message: {
+            if let state = recoveredState {
+                let totalDuration = state.isBreak ? FocusEngine.breakDuration : FocusEngine.sessionDuration
+                let remaining = max(0, totalDuration - state.elapsedSeconds)
+                let minutes = remaining / 60
+                let taskTitle = UserDefaults.standard.string(forKey: "MomentumSavedTaskTitle") ?? "a task"
+                Text("You had \(minutes) minutes left on \(taskTitle). Resume?")
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.willTerminateNotification)) { _ in
+            focusEngine.saveState(to: modelContext)
+        }
         .onAppear {
             if taskStore == nil {
                 taskStore = TaskStore(modelContext: modelContext)
+            }
+            // Check for persisted timer state on launch
+            if let state = focusEngine.restoreState(from: modelContext) {
+                recoveredState = state
+                showRecoveryAlert = true
             }
         }
     }

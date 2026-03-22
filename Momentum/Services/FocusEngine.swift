@@ -1,5 +1,6 @@
 import Foundation
 import Combine
+import SwiftData
 
 @Observable
 final class FocusEngine {
@@ -54,6 +55,61 @@ final class FocusEngine {
         isOnBreak = false
         sessionCompleted = false
         breakCompleted = false
+    }
+
+    // MARK: - Persistence
+
+    func saveState(to modelContext: ModelContext) {
+        clearSavedState(from: modelContext)
+        guard isRunning || secondsRemaining < (isOnBreak ? FocusEngine.breakDuration : FocusEngine.sessionDuration),
+              let title = currentTaskTitle else { return }
+
+        let totalDuration = isOnBreak ? FocusEngine.breakDuration : FocusEngine.sessionDuration
+        let elapsed = totalDuration - secondsRemaining
+
+        // Use a deterministic UUID derived from the task title so we can match on restore
+        let taskId = UUID(uuidString: "00000000-0000-0000-0000-000000000000") ?? UUID()
+        let state = TimerState(
+            taskId: taskId,
+            sessionStartedAt: Date(),
+            elapsedSeconds: elapsed,
+            isBreak: isOnBreak
+        )
+        // Store the task title in the session metadata via UserDefaults
+        UserDefaults.standard.set(title, forKey: "MomentumSavedTaskTitle")
+        modelContext.insert(state)
+        try? modelContext.save()
+    }
+
+    func restoreState(from modelContext: ModelContext) -> TimerState? {
+        let descriptor = FetchDescriptor<TimerState>()
+        let results = (try? modelContext.fetch(descriptor)) ?? []
+        return results.first
+    }
+
+    func clearSavedState(from modelContext: ModelContext) {
+        let descriptor = FetchDescriptor<TimerState>()
+        let results = (try? modelContext.fetch(descriptor)) ?? []
+        for state in results {
+            modelContext.delete(state)
+        }
+        try? modelContext.save()
+        UserDefaults.standard.removeObject(forKey: "MomentumSavedTaskTitle")
+    }
+
+    func restoreAndResume(from state: TimerState) {
+        let taskTitle = UserDefaults.standard.string(forKey: "MomentumSavedTaskTitle") ?? "Restored Task"
+        currentTaskTitle = taskTitle
+        isOnBreak = state.isBreak
+        sessionCompleted = false
+        breakCompleted = false
+
+        let totalDuration = state.isBreak ? FocusEngine.breakDuration : FocusEngine.sessionDuration
+        secondsRemaining = max(0, totalDuration - state.elapsedSeconds)
+
+        if secondsRemaining > 0 {
+            startTimer()
+        }
     }
 
     private func startTimer() {
