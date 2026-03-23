@@ -7,6 +7,7 @@ final class MomentumTask: Identifiable {
     var title: String
     var priorityRaw: Int
     var statusRaw: Int
+    var sortOrder: Int
     var createdAt: Date
     var completedAt: Date?
 
@@ -20,11 +21,12 @@ final class MomentumTask: Identifiable {
         set { statusRaw = newValue.rawValue }
     }
 
-    init(title: String, priority: TaskPriority = .medium) {
+    init(title: String, priority: TaskPriority = .medium, sortOrder: Int = Int.max) {
         self.id = UUID()
         self.title = title
         self.priorityRaw = priority.rawValue
         self.statusRaw = TaskStatus.todo.rawValue
+        self.sortOrder = sortOrder
         self.createdAt = Date()
         self.completedAt = nil
     }

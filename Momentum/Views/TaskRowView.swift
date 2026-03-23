@@ -5,6 +5,8 @@ struct TaskRowView: View {
     let onStart: () -> Void
     let onComplete: () -> Void
     let onDelete: () -> Void
+    var onSave: (() -> Void)? = nil
+    var showStartButton: Bool = false
 
     @State private var isEditing = false
     @State private var editedTitle: String = ""
@@ -23,17 +25,21 @@ struct TaskRowView: View {
                     .onSubmit {
                         task.title = editedTitle
                         isEditing = false
+                        onSave?()
                     }
             } else {
                 Text(task.title)
                     .lineLimit(1)
-                    .onTapGesture(count: 2) {
-                        editedTitle = task.title
-                        isEditing = true
-                    }
             }
 
             Spacer()
+
+            if showStartButton {
+                Button("Start") { onStart() }
+                    .font(.caption)
+                    .buttonStyle(.plain)
+                    .foregroundStyle(.blue)
+            }
         }
         .padding(.vertical, 4)
         .padding(.horizontal, 8)
@@ -41,10 +47,14 @@ struct TaskRowView: View {
             Button("Start") { onStart() }
             Button("Complete") { animateCompletion() }
             Divider()
+            Button("Edit") {
+                editedTitle = task.title
+                isEditing = true
+            }
             Menu("Priority") {
-                Button("High") { task.priority = .high }
-                Button("Medium") { task.priority = .medium }
-                Button("Low") { task.priority = .low }
+                Button("High") { task.priority = .high; onSave?() }
+                Button("Medium") { task.priority = .medium; onSave?() }
+                Button("Low") { task.priority = .low; onSave?() }
             }
             Divider()
             Button("Delete", role: .destructive) {

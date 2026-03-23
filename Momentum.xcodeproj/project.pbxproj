@@ -12,11 +12,13 @@
 		0F675BBE9CC38046DD53A7B4 /* TaskStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A80289B91D76FCC14BB6C0 /* TaskStore.swift */; };
 		1E602FA3833DDB30C3117FD6 /* StreakTrackerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E74684C0EE2AFE73631B9E8 /* StreakTrackerTests.swift */; };
 		1F7AD2B048940030F293B2B1 /* FocusEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48B58E5EEE032BF32111ABF5 /* FocusEngine.swift */; };
+		258654C119C07579302ED801 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7EAD3A51B2D8D4E5ACB0259 /* AppDelegate.swift */; };
 		27EAD4B502154E17CF251CCE /* CurrentTaskCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60B64416C42B772280E8E36F /* CurrentTaskCard.swift */; };
 		33413C4D5805AD7CCA37470F /* SchemaVersion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C95ACF12373C653C96F480F /* SchemaVersion.swift */; };
 		42819D287D9EE6B3B5C079C1 /* QuickCaptureWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDC21B1E6AA09A80D41EB2E4 /* QuickCaptureWindow.swift */; };
 		51777D657A5887C35677AD1C /* HotkeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 292EC8233D280B0F947A39E3 /* HotkeyManager.swift */; };
 		52622CD9FA7B38480AF9B02D /* NudgeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9247DE4C58722EB10616063 /* NudgeManager.swift */; };
+		86511DC9811BB2D21E380C96 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 58AF5597BAEC7D40AE64B0B4 /* Assets.xcassets */; };
 		8F6E76F52D4139F8514DEAC9 /* UpNextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 404195104428B357F5AA43AF /* UpNextView.swift */; };
 		93CF080CC4587919A6C24D4D /* MomentumApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB577315C556F0E9D1FE31D7 /* MomentumApp.swift */; };
 		97AF442F8787734638E51071 /* InputParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04458303F6EA80869EDB378D /* InputParserTests.swift */; };
@@ -62,6 +64,7 @@
 		403DF84B423F3C801F6D5A5A /* MomentumTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MomentumTests.swift; sourceTree = "<group>"; };
 		404195104428B357F5AA43AF /* UpNextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpNextView.swift; sourceTree = "<group>"; };
 		48B58E5EEE032BF32111ABF5 /* FocusEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusEngine.swift; sourceTree = "<group>"; };
+		58AF5597BAEC7D40AE64B0B4 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		5C7AAD09453F41E2FB37A432 /* MomentumTask.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MomentumTask.swift; sourceTree = "<group>"; };
 		60B64416C42B772280E8E36F /* CurrentTaskCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrentTaskCard.swift; sourceTree = "<group>"; };
 		7687F5C1CB5586920B865ADA /* TaskListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskListView.swift; sourceTree = "<group>"; };
@@ -72,6 +75,7 @@
 		AB577315C556F0E9D1FE31D7 /* MomentumApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MomentumApp.swift; sourceTree = "<group>"; };
 		B60228F692B0231F197F01B2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		B69EEEA475A7AD0BF07A19EE /* Momentum.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Momentum.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C7EAD3A51B2D8D4E5ACB0259 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		C9247DE4C58722EB10616063 /* NudgeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NudgeManager.swift; sourceTree = "<group>"; };
 		CCA969BCE5DDA93DAEC9874F /* PopoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PopoverView.swift; sourceTree = "<group>"; };
 		CF31D1A4E4821288C2916EFA /* TaskStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskStatus.swift; sourceTree = "<group>"; };
@@ -96,6 +100,8 @@
 		0E5C42B8022156CAFEE9CF72 /* Momentum */ = {
 			isa = PBXGroup;
 			children = (
+				C7EAD3A51B2D8D4E5ACB0259 /* AppDelegate.swift */,
+				58AF5597BAEC7D40AE64B0B4 /* Assets.xcassets */,
 				B60228F692B0231F197F01B2 /* Info.plist */,
 				AB577315C556F0E9D1FE31D7 /* MomentumApp.swift */,
 				9A07A9141660165BCE7907C5 /* Models */,
@@ -204,6 +210,7 @@
 			buildConfigurationList = 0C9B509C4C7EEB799542B220 /* Build configuration list for PBXNativeTarget "Momentum" */;
 			buildPhases = (
 				856EAE00C142B111439F9AF9 /* Sources */,
+				DFFFB808399221B909903E6C /* Resources */,
 			);
 			buildRules = (
 			);
@@ -247,11 +254,23 @@
 		};
 /* End PBXProject section */
 
+/* Begin PBXResourcesBuildPhase section */
+		DFFFB808399221B909903E6C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				86511DC9811BB2D21E380C96 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		856EAE00C142B111439F9AF9 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				258654C119C07579302ED801 /* AppDelegate.swift in Sources */,
 				27EAD4B502154E17CF251CCE /* CurrentTaskCard.swift in Sources */,
 				EE8D4FFD4A881D5E6FEC5AE4 /* EmptyStateView.swift in Sources */,
 				1F7AD2B048940030F293B2B1 /* FocusEngine.swift in Sources */,
